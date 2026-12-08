@@ -21,9 +21,9 @@
             </div>
             <div class="nav-right">
                 <div style="position:relative;display:inline-flex;">
-                   <img src="./icon-cart.svg" alt="Cart" class="cart-icon">
+                   <img src="kodlar/icon-cart.svg" alt="Cart" class="cart-icon" tabindex="0" role="button" aria-controls="cart-modal" aria-expanded="false">
                 </div>
-                <img src="image-avatar.png" alt="Avatar" class="avatar">
+                <img src="kodlar/image-avatar.png" alt="Avatar" class="avatar">
             </div>
         </div>
     </header>
@@ -36,11 +36,11 @@
     </div>
     <main class="product-container">
         <div class="product-gallery">
-            <img src="image-product-1.jpg" alt="Sneaker" class="main-image" onclick="openLightbox()">
+            <img src="kodlar/image-product-1.jpg" alt="Fall Limited Edition Sneakers" class="main-image" tabindex="0" role="button" aria-label="Open product gallery" onclick="openLightbox()">
             <div class="thumbnails">
-                <img src="image-product-1-thumbnail.jpg" alt="thumb">
-                <img src="image-product-2-thumbnail.jpg" alt="thumb"> <img src="image-product-3-thumbnail.jpg" alt="thumb">
-                <img src="image-product-4-thumbnail.jpg" alt="thumb">
+                <img src="kodlar/image-product-1-thumbnail.jpg" alt="Product photo 1" tabindex="0" role="button">
+                <img src="kodlar/image-product-2-thumbnail.jpg" alt="Product photo 2" tabindex="0" role="button"> <img src="kodlar/image-product-3-thumbnail.jpg" alt="Product photo 3" tabindex="0" role="button">
+                <img src="kodlar/image-product-4-thumbnail.jpg" alt="Product photo 4" tabindex="0" role="button">
             </div>
         </div>
         <div class="product-info">
@@ -57,27 +57,27 @@
             </div>
             <div class="actions">
                    <div class="quantity-selector">
-                     <img src="icon-minus.svg" class="qty-btn" onclick="updateCount(-1)" alt="Minus">
+                     <img src="kodlar/icon-minus.svg" class="qty-btn" tabindex="0" role="button" onclick="updateCount(-1)" alt="Minus">
                      <span>0</span>
-                     <img src="icon-plus.svg" class="qty-btn" onclick="updateCount(1)" alt="Plus">
+                     <img src="kodlar/icon-plus.svg" class="qty-btn" tabindex="0" role="button" onclick="updateCount(1)" alt="Plus">
                     </div>
                 <button class="add-to-cart" onclick="addToCart()">Add to cart</button>
             </div>
         </div>
     </main>
-    <div id="lightbox" class="modal">
-        <img src="icon-close.svg" class="close" onclick="closeLightbox()" alt="Close">
+    <div id="lightbox" class="modal" role="dialog" aria-modal="true" aria-label="Product gallery">
+        <img src="kodlar/icon-close.svg" class="close" tabindex="0" role="button" onclick="closeLightbox()" alt="Close">
         <div class="modal-content">
             <div class="main-img-container">
-                <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
-                <img id="lightbox-main" src="image-product-1.jpg">
-                <button class="next" onclick="changeSlide(1)">&#10095;</button>
+                <button class="prev" aria-label="Previous product photo" onclick="changeSlide(-1)">&#10094;</button>
+                <img id="lightbox-main" src="kodlar/image-product-1.jpg" alt="Fall Limited Edition Sneakers">
+                <button class="next" aria-label="Next product photo" onclick="changeSlide(1)">&#10095;</button>
             </div>
             <div class="modal-thumbnails">
-                <img src="image-product-1-thumbnail.jpg" onclick="setLightboxImage(1)">
-                <img src="image-product-2-thumbnail.jpg" onclick="setLightboxImage(2)">
-                <img src="image-product-3-thumbnail.jpg" onclick="setLightboxImage(3)">
-                <img src="image-product-4-thumbnail.jpg" onclick="setLightboxImage(4)">
+                <img src="kodlar/image-product-1-thumbnail.jpg" alt="Product photo 1" tabindex="0" role="button" onclick="setLightboxImage(1)">
+                <img src="kodlar/image-product-2-thumbnail.jpg" alt="Product photo 2" tabindex="0" role="button" onclick="setLightboxImage(2)">
+                <img src="kodlar/image-product-3-thumbnail.jpg" alt="Product photo 3" tabindex="0" role="button" onclick="setLightboxImage(3)">
+                <img src="kodlar/image-product-4-thumbnail.jpg" alt="Product photo 4" tabindex="0" role="button" onclick="setLightboxImage(4)">
             </div>
         </div>
     </div>
@@ -106,38 +106,80 @@
             badge.textContent = cartQty;
             document.getElementById('cart-items').innerHTML =
                 '<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">' +
-                    '<img src="image-product-1-thumbnail.jpg" class="cart-thumb">' +
+                    '<img src="kodlar/image-product-1-thumbnail.jpg" class="cart-thumb">' +
                     '<div class="cart-info">' +
                         '<p>Fall Limited Edition Sneakers</p>' +
                         '<p>$125.00 x ' + cartQty + ' <strong>$' + (125 * cartQty) + '.00</strong></p>' +
                     '</div>' +
-                    '<img src="icon-delete.svg" class="delete-btn" onclick="removeCart()" alt="Sil">' +
+                    '<img src="kodlar/icon-delete.svg" class="delete-btn" tabindex="0" role="button" onclick="removeCart()" alt="Remove product">' +
                 '</div>' +
-                '<button class="checkout-btn" style="width:100%;background:#ff7d1a;color:white;border:none;padding:16px;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer;">Checkout</button>';
+                '<button class="checkout-btn" disabled style="width:100%;background:#ff7d1a;color:white;border:none;padding:16px;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer;">Checkout (demo)</button>';
         }
         function removeCart() {
             cartQty = 0;
             document.getElementById('cart-badge').style.display = 'none';
             document.getElementById('cart-items').innerHTML = '<p class="empty-msg">Your cart is empty.</p>';
         }
-        function openLightbox() { document.getElementById("lightbox").style.display = "flex";
-            document.querySelectorAll('.thumbnails img').forEach((img, i) => {
-            img.addEventListener('click', function() {
-            document.querySelector('.main-image').src = this.src.replace('-thumbnail', '');
-            document.querySelectorAll('.thumbnails img').forEach(t => t.classList.remove('active-thumb'));
-            this.classList.add('active-thumb');});});
-         }
-        function closeLightbox() { document.getElementById("lightbox").style.display = "none"; }
-        function setLightboxImage(n) {
-            document.getElementById("lightbox-main").src = "image-product-" + n + ".jpg";
+        const mainImage = document.querySelector('.main-image');
+        const thumbnails = [...document.querySelectorAll('.thumbnails img')];
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightbox-main');
+        let selectedImage = 1;
+        let modalSelection = 1;
+
+        function setProductImage(n) {
+            selectedImage = n;
+            mainImage.src = `kodlar/image-product-${n}.jpg`;
+            thumbnails.forEach((item, i) => {
+                item.classList.toggle('active-thumb', i === n - 1);
+                item.setAttribute('aria-pressed', String(i === n - 1));
+            });
         }
-        function changeSlide(n) {
-            let current = parseInt(document.getElementById("lightbox-main").src.split('-')[2].split('.')[0]);
-            let next = current + n;
-            if (next > 4) next = 1;
-            if (next < 1) next = 4;
-            setLightboxImage(next);
-        }       
+
+        thumbnails.forEach((item, i) => {
+            item.setAttribute('aria-pressed', String(i === 0));
+            item.classList.toggle('active-thumb', i === 0);
+            item.addEventListener('click', () => setProductImage(i + 1));
+        });
+
+        function openLightbox() {
+            setLightboxImage(selectedImage);
+            lightbox.style.display = 'flex';
+            lightbox.querySelector('.close').focus();
+        }
+
+        function closeLightbox() {
+            lightbox.style.display = 'none';
+            mainImage.focus();
+        }
+
+        function setLightboxImage(n) {
+            modalSelection = n;
+            lightboxImage.src = `kodlar/image-product-${n}.jpg`;
+        }
+
+        function changeSlide(step) {
+            setLightboxImage((modalSelection - 1 + step + thumbnails.length) % thumbnails.length + 1);
+        }
+
+        lightbox.addEventListener('click', (event) => {
+            if (event.target === lightbox) closeLightbox();
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('img[role="button"]')) {
+                event.preventDefault();
+                event.target.click();
+                return;
+            }
+            if (lightbox.style.display !== 'flex') return;
+            if (event.key === 'Escape') closeLightbox();
+            if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+                event.preventDefault();
+                changeSlide(event.key === 'ArrowLeft' ? -1 : 1);
+            }
+        });
+
         const navLinks = document.querySelectorAll('.nav-links a');
         navLinks.forEach(link => {
           link.addEventListener('click', function() {
@@ -148,11 +190,9 @@
         const cartIcon = document.querySelector('.cart-icon');
         const cartModal = document.getElementById('cart-modal');
         cartIcon.addEventListener('click', () => {
-            if (cartModal.style.display === 'block') {
-                cartModal.style.display = 'none';
-            } else {
-                cartModal.style.display = 'block';
-            }
+            const open = cartModal.style.display !== 'block';
+            cartModal.style.display = open ? 'block' : 'none';
+            cartIcon.setAttribute('aria-expanded', String(open));
         });
     </script>
 </body>
